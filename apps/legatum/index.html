@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Legatum DeadDrop — the alert that sends itself</title>
-<meta name="description" content="Legatum DeadDrop sends an emergency alert by SMS and email to the people you trust if you can't check in. Everything is encrypted on your phone. No servers, no accounts, no tracking.">
+<title>Legatum DeadDrop — When you can't communicate, your messages still can.</title>
+<meta name="description" content="Legatum DeadDrop is a personal, autonomous message delivery system for situations in which you may become unable to communicate. Prepare your messages, define the conditions, check in to postpone their delivery.">
 <link rel="icon" type="image/png" href="assets/icon-192.png">
 <link rel="apple-touch-icon" href="assets/icon.png">
 <meta property="og:title" content="Legatum DeadDrop">
-<meta property="og:description" content="Emergency alerts by SMS and email to your contacts if you can't check in. Everything stays on your phone.">
+<meta property="og:description" content="When you can't communicate, your messages still can. Prepare your messages. Define the conditions. Check in to postpone their delivery.">
 <meta property="og:image" content="assets/feature.png">
 <meta property="og:type" content="website">
 <style>
@@ -29,6 +29,8 @@
     --blue: #3f6fd1;
     --slate: #6b7a99;
     --green: #4f9d57;
+    --warn-bg: #fbf4e3;
+    --warn-line: #e3c98a;
   }
   @media (prefers-color-scheme: dark) {
     :root {
@@ -40,6 +42,8 @@
       --accent-soft: #1b2744;
       --line: #263450;
       --hero-bg: #0b0f1a;
+      --warn-bg: #241d0d;
+      --warn-line: #6b5524;
     }
   }
   * { box-sizing: border-box; }
@@ -61,10 +65,11 @@
     padding: 56px 0 64px;
   }
   .hero { display: flex; align-items: center; gap: 36px; flex-wrap: wrap; }
-  .hero img { width: 148px; height: 148px; border-radius: 34px; box-shadow: 0 18px 48px rgba(0,0,0,.45); }
+  .hero > img { width: 148px; height: 148px; border-radius: 34px; box-shadow: 0 18px 48px rgba(0,0,0,.45); }
+  .hero > div { flex: 1 1 420px; min-width: 0; }
   .hero h1 { font-size: 52px; line-height: 1.05; margin: 0; letter-spacing: 1px; }
-  .hero .tag { font-size: 26px; color: var(--hero-accent); margin: 6px 0 14px; }
-  .hero p { color: var(--hero-muted); margin: 0; max-width: 540px; font-size: 18px; }
+  .hero .tag { font-size: 26px; line-height: 1.25; color: var(--hero-accent); margin: 10px 0 14px; }
+  .hero .pitch { color: var(--hero-text); font-weight: 600; margin: 0; max-width: 620px; font-size: 18px; }
   .badges { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 22px; }
   .badge {
     font-size: 14px; padding: 5px 12px; border-radius: 999px;
@@ -74,47 +79,129 @@
   .dots i { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
 
   /* sections */
-  main section { padding: 48px 0 8px; }
-  h2 { font-size: 28px; margin: 0 0 10px; }
+  main section { padding: 52px 0 8px; }
+  h2 {
+    font-size: 24px; line-height: 1.25; margin: 0 0 14px; text-transform: uppercase; letter-spacing: 1.5px;
+    padding-left: 14px; border-left: 4px solid var(--gold);
+  }
+  .sub { font-size: 21px; font-weight: 600; margin: 0 0 10px; }
   .lead { font-size: 20px; color: var(--muted); margin: 0 0 8px; max-width: 760px; }
+  main p { margin: 0 0 12px; max-width: 760px; }
   .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(270px, 100%), 1fr)); gap: 18px; margin-top: 22px; }
+  .grid.two { grid-template-columns: repeat(auto-fit, minmax(min(400px, 100%), 1fr)); }
   .card {
     background: var(--surface); border: 1px solid var(--line); border-radius: 18px;
-    padding: 20px 22px;
+    padding: 22px 24px;
   }
-  .card h3 { margin: 0 0 6px; font-size: 18px; display: flex; align-items: center; gap: 10px; }
-  .card h3 i { width: 12px; height: 12px; border-radius: 50%; flex: none; }
-  .card p { margin: 0; color: var(--muted); }
+  .card h3 { margin: 0 0 10px; font-size: 19px; line-height: 1.3; display: flex; align-items: center; gap: 14px; }
+  .card p { margin: 0 0 10px; color: var(--muted); max-width: none; }
+  .card p:last-child, .card ul:last-child { margin-bottom: 0; }
+  .card ul { margin: 0 0 10px; padding-left: 20px; color: var(--muted); }
+  .card li { margin: 4px 0; }
+  .card strong { color: var(--text); }
+  .card.wide { grid-column: 1 / -1; }
+  .card.wide ul { columns: 2; column-gap: 40px; }
+  .card.wide li { break-inside: avoid; }
 
-  /* screenshots */
-  .shots { display: flex; gap: 18px; overflow-x: auto; padding: 8px 2px 18px; scroll-snap-type: x mandatory; }
-  .shots figure { margin: 0; flex: 0 0 auto; scroll-snap-align: start; text-align: center; }
-  .shots img {
+  /* drawn icons */
+  .ico {
+    flex: none; width: 46px; height: 46px; border-radius: 13px; background: var(--accent-soft);
+    display: inline-flex; align-items: center; justify-content: center; color: var(--accent);
+  }
+  .ico svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .ico.gold { color: var(--gold); } .ico.green { color: var(--green); } .ico.blue { color: var(--blue); } .ico.slate { color: var(--slate); }
+  .num {
+    flex: none; width: 34px; height: 34px; border-radius: 50%; background: var(--hero-bg); color: var(--hero-accent);
+    display: inline-flex; align-items: center; justify-content: center; font-weight: 700; font-size: 17px;
+  }
+
+  /* intro: text beside the armed screen */
+  .intro { display: flex; gap: 40px; align-items: center; flex-wrap: wrap; }
+  .intro > div { flex: 1 1 420px; min-width: 0; }
+  .intro p { font-size: 19px; }
+  .intro figure { margin: 0 auto; flex: 0 0 auto; }
+  .intro img, .shots img {
     width: 220px; border-radius: 22px; border: 1px solid var(--line);
     box-shadow: 0 10px 30px rgba(20,16,60,.18); display: block;
   }
-  .shots figcaption { font-size: 14px; color: var(--muted); margin-top: 8px; }
+
+  /* the mechanism, drawn */
+  .flow { display: flex; gap: 0; margin: 26px 0 6px; flex-wrap: wrap; }
+  .flow div {
+    flex: 1 1 150px; position: relative; text-align: center; padding: 46px 8px 0; font-size: 15px; color: var(--muted);
+  }
+  .flow div::before {
+    content: ""; position: absolute; top: 17px; left: 0; right: 0; height: 3px; background: var(--line);
+  }
+  .flow div:first-child::before { left: 50%; } .flow div:last-child::before { right: 50%; }
+  .flow i {
+    position: absolute; top: 4px; left: 50%; margin-left: -15px; width: 30px; height: 30px; border-radius: 50%;
+    background: var(--green); color: #fff; font-style: normal; font-weight: 700; line-height: 30px; font-size: 16px; text-align: center;
+  }
+  .flow .miss i { background: var(--slate); } .flow .out i { background: var(--gold); }
+  .flow strong { display: block; color: var(--text); }
+
+  /* screenshots */
+  .shots { display: flex; gap: 28px; justify-content: safe center; overflow-x: auto; padding: 8px 2px 18px; margin-top: 26px; scroll-snap-type: x mandatory; }
+  .shots figure { margin: 0; flex: 0 0 auto; scroll-snap-align: start; text-align: center; }
+  .shots figcaption { font-size: 14px; color: var(--muted); margin-top: 8px; max-width: 220px; }
 
   .note {
     background: var(--accent-soft); border-radius: 18px; padding: 20px 24px; margin-top: 22px;
   }
-  .note p { margin: 6px 0; }
-  ul.langs { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 0; }
-  ul.langs li {
-    background: var(--surface); border: 1px solid var(--line); border-radius: 999px;
-    padding: 4px 14px; font-size: 15px;
+  .note p { margin: 6px 0; max-width: none; }
+  .principle { font-size: 22px; font-weight: 700; text-align: center; padding: 26px 24px; }
+  .cmds { list-style: none; padding: 0; margin: 18px 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr)); gap: 14px; }
+  .cmds li {
+    background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 14px 16px;
+    display: flex; align-items: center; gap: 14px;
   }
 
-  footer { margin-top: 56px; padding: 28px 0 40px; border-top: 1px solid var(--line); color: var(--muted); font-size: 15px; }
+  /* limitations */
+  .warn {
+    background: var(--warn-bg); border: 1px solid var(--warn-line); border-left: 6px solid var(--gold);
+    border-radius: 18px; padding: 24px 26px; margin-top: 8px;
+  }
+  .warn p { max-width: none; }
+  .warn ul { margin: 0 0 12px; padding-left: 22px; }
+  .warn li { margin: 4px 0; }
+  .warn .head { display: flex; gap: 14px; align-items: flex-start; margin-bottom: 6px; }
+  .warn .head p { margin: 0; font-size: 18px; }
+  .warn .ico { background: transparent; color: var(--gold); width: 40px; height: 40px; }
+  .warn .ico svg { width: 34px; height: 34px; }
+
+  /* closing */
+  .closing { text-align: center; }
+  .closing p { margin-left: auto; margin-right: auto; }
+  .closing .big { font-size: 24px; font-weight: 700; margin-top: 22px; }
+  .sign {
+    margin-top: 56px; background: radial-gradient(ellipse at 50% 0%, #1e2c54 0%, var(--hero-bg) 70%); color: var(--hero-text);
+    text-align: center; padding: 44px 20px 40px;
+  }
+  .sign img { width: 72px; height: 72px; border-radius: 17px; box-shadow: 0 10px 28px rgba(0,0,0,.45); }
+  .sign h2 { border: 0; padding: 0; margin: 14px 0 6px; text-transform: none; letter-spacing: 1px; font-size: 28px; }
+  .sign .tag { color: var(--hero-accent); font-size: 20px; font-weight: 600; margin: 0 0 10px; }
+  .sign p { margin: 0; color: var(--hero-muted); }
+
+  footer { padding: 24px 0 40px; color: var(--muted); font-size: 15px; }
   footer nav { display: flex; gap: 20px; flex-wrap: wrap; margin-bottom: 8px; }
 
   @media (max-width: 600px) {
     header { padding: 40px 0 44px; }
     .hero { gap: 22px; }
-    .hero img { width: 104px; height: 104px; border-radius: 24px; }
+    .hero > img { width: 104px; height: 104px; border-radius: 24px; }
     .hero h1 { font-size: 40px; }
     .hero .tag { font-size: 21px; }
-    .shots img { width: 180px; }
+    h2 { font-size: 20px; letter-spacing: 1px; }
+    .intro img, .shots img { width: 180px; }
+    .shots figcaption { max-width: 180px; }
+    .card.wide ul { columns: 1; }
+    .flow { flex-direction: column; gap: 14px; }
+    .flow div { flex: none; text-align: left; padding: 4px 0 4px 46px; min-height: 38px; }
+    .flow div::before { display: none; }
+    .flow i { left: 0; margin-left: 0; }
+    .principle { font-size: 19px; }
+    .closing .big { font-size: 20px; }
   }
 </style>
 </head>
@@ -124,137 +211,246 @@
     <img src="assets/icon.png" alt="Legatum DeadDrop logo">
     <div>
       <h1>Legatum DeadDrop</h1>
-      <div class="tag">the alert that sends itself</div>
-      <p>Write the messages your trusted contacts should receive, choose when they go out, and check in to hold them back. If you can't, Legatum DeadDrop sends them for you — by SMS and email.</p>
+      <div class="tag">When you can't communicate, your messages still can.</div>
+      <p class="pitch">Prepare your messages. Define the conditions. Check in to postpone their delivery.</p>
       <div class="badges">
         <span class="badge"><span class="dots"><i style="background:var(--gold)"></i><i style="background:var(--blue)"></i><i style="background:var(--slate)"></i><i style="background:var(--green)"></i></span>Android</span>
-        <span class="badge">Free · no ads · no tracking</span>
+        <span class="badge">Free</span>
+        <span class="badge">No ads</span>
+        <span class="badge">No tracking</span>
         <span class="badge">30 languages</span>
-        <span class="badge">No account, no server</span>
+        <span class="badge">No Legatum account or server</span>
       </div>
     </div>
   </div>
 </header>
 <main class="wrap">
   <section>
-    <h2>What it does</h2>
-    <p class="lead">You decide what to say and exactly when it goes out. Then you just check in. If the moment arrives and you haven't, the app delivers for you.</p>
-    <div class="grid">
-      <div class="card">
-        <h3><i style="background:var(--gold)"></i>Delivered by SMS</h3>
-        <p>A text message doesn't need internet, an app, or a server to arrive. It reaches your contacts even where there's no data signal — the most reliable channel when it matters.</p>
+    <div class="intro">
+      <div>
+        <p>Legatum DeadDrop is a personal, autonomous message delivery system for situations in which you may become unable to communicate.</p>
+        <p>You decide in advance what needs to be communicated, who should receive it and under which conditions. As long as you periodically check in, delivery is postponed.</p>
+        <p>If you fail to check in before the configured deadline, Legatum automatically sends your prepared messages to your chosen contacts, by SMS and email.</p>
+        <p><strong>No last-minute action is required. Your messages are already prepared.</strong></p>
       </div>
-      <div class="card">
-        <h3><i style="background:var(--blue)"></i>…and by email</h3>
-        <p>Sent through <strong>your own</strong> Google account, connected once. The app uses it only to send the messages you configured — it never reads or imports your inbox.</p>
-      </div>
-      <div class="card">
-        <h3><i style="background:var(--green)"></i>Everything stays on your phone</h3>
-        <p>Messages and contacts are encrypted on the device (AES-256-GCM, keys derived with Argon2id) and unlocked with your password — plus your fingerprint, if you turn it on. Nothing reaches us — there is no "us".</p>
-      </div>
-      <div class="card">
-        <h3><i style="background:var(--slate)"></i>Remote commands by SMS</h3>
-        <p>Ask for the status, arm your alert or send it at once with the SEND command — with a single text message. Keep the alert on a dedicated phone and arm it from afar, with no app to open in the moment. For your safety, checking in and disarming are never possible by text message: an SMS can be read and used again by someone else. Remote commands stay off until you turn them on, and they work only from the numbers you authorise, with a dedicated password.</p>
-      </div>
-      <div class="card">
-        <h3><i style="background:var(--accent)"></i>Your location, if you want</h3>
-        <p>Optionally attach your position to each message — a point you pick on a map, or your live position at the moment it is sent — so your contacts know where to look for you.</p>
-      </div>
-      <div class="card">
-        <h3><i style="background:var(--gold)"></i>Triggers you control</h3>
-        <p>A countdown you reset with each check-in, a specific date and time, wrong passwords (you choose after how many), or the SEND command by SMS — combined with AND / OR logic in the advanced trigger configuration.</p>
-      </div>
-    </div>
-    <div class="note">
-      <p>A guided setup walks you through each alert, one page at a time. Keep several alerts ready and arm the one you need. Each recipient receives more than one copy, and failed sends are retried automatically, so a single failure doesn't silence the alert.</p>
+      <figure><img src="assets/screenshots/01-armed.png" alt="Legatum DeadDrop armed: the countdown, with Check in and Disarm"></figure>
     </div>
   </section>
 
   <section>
-    <h2>See it</h2>
+    <h2>Why Legatum exists</h2>
+    <p>There are situations in which the ability to communicate can suddenly disappear.</p>
+    <p>An accident, an unexpected event, an isolated working environment or an operational situation can prevent someone from making a phone call, sending a message or asking for help.</p>
+    <p>In these circumstances, the problem is not simply having a phone. It is having no way to communicate what happened, where you are, or what others need to know.</p>
+    <p>Legatum addresses this problem through a simple principle:</p>
+    <div class="note principle">Prepare the communication before you need it.</div>
+    <p style="margin-top:18px">Rather than relying on someone remembering to send a message at the critical moment, Legatum prepares and stores it in advance, waiting for the conditions established by its owner.</p>
+  </section>
+
+  <section>
+    <h2>Four main use cases</h2>
+    <div class="grid two">
+      <div class="card">
+        <h3><span class="ico green"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 20l7-12 4 7 2-3 7 8z"/><circle cx="17.5" cy="6" r="2"/></svg></span>1. Solo travellers, hikers and explorers</h3>
+        <p>When travelling alone, hiking, exploring remote areas or undertaking activities where communication may become difficult, unexpected events can leave you unable to contact anyone.</p>
+        <p>Configure a check-in interval appropriate to your activity. If you fail to confirm your status within the established timeframe, Legatum sends your prepared messages to your trusted contacts.</p>
+        <p>Messages can include your planned itinerary, relevant information and your location, if configured.</p>
+      </div>
+      <div class="card">
+        <h3><span class="ico gold"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 16a8 8 0 0116 0"/><path d="M2 16h20v3H2z"/><path d="M10 8.3V5h4v3.3"/></svg></span>2. Lone workers and isolated professionals</h3>
+        <p>People working alone, particularly in remote locations, industrial environments or potentially hazardous conditions, may find themselves unable to report an accident or unexpected situation.</p>
+        <p>Legatum provides an additional personal communication mechanism.</p>
+        <p>The worker configures the messages and check-in schedule in advance. If the expected confirmation does not arrive, the application automatically initiates the configured communications.</p>
+        <p>It can be used as an additional precaution alongside existing workplace safety procedures.</p>
+      </div>
+      <div class="card">
+        <h3><span class="ico blue"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.2 7.8-8 9-4.8-1.2-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span>3. Police and law enforcement personnel</h3>
+        <p>Police officers and other law enforcement personnel may encounter situations in which they become unable to communicate or report an incident.</p>
+        <p>Legatum can be configured as a personal supplementary communication tool, with predefined messages and designated recipients.</p>
+        <p>If the officer cannot complete the required check-in, the configured conditions can trigger automatic delivery of the prepared communications.</p>
+        <p>It is not a replacement for official radio systems, operational communications or established emergency procedures.</p>
+      </div>
+      <div class="card">
+        <h3><span class="ico slate"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7-4 7 4"/><path d="M5 14l7-4 7 4"/><path d="M5 19l7-4 7 4"/></svg></span>4. Military personnel on missions</h3>
+        <p>During military deployments and missions, circumstances may arise in which a person becomes unable to communicate through conventional channels.</p>
+        <p>Legatum offers an additional, individually configured means of delivering previously prepared messages if the required check-in is not completed.</p>
+        <p>The content, recipients and activation conditions are determined in advance by the user.</p>
+        <p>Its suitability must be assessed and tested under the actual operational conditions in which it may be used, taking into account device restrictions, network availability and applicable operational security requirements.</p>
+        <p>It is not a military communication system or a substitute for official operational equipment.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>How Legatum works</h2>
+    <p class="lead">Four simple steps.</p>
+    <div class="flow" aria-hidden="true">
+      <div><i>✓</i><strong>Check in</strong>delivery postponed</div>
+      <div><i>✓</i><strong>Check in</strong>delivery postponed</div>
+      <div class="miss"><i>–</i><strong>No check-in</strong>the countdown continues</div>
+      <div class="out"><i>➤</i><strong>Automatic delivery</strong>SMS and email</div>
+    </div>
+    <div class="grid two">
+      <div class="card">
+        <h3><span class="num">1</span>Prepare your messages</h3>
+        <p>Write the messages you want delivered and specify the recipients.</p>
+        <p>You can configure SMS and email communications, prepare different alerts and keep multiple configurations available.</p>
+      </div>
+      <div class="card">
+        <h3><span class="num">2</span>Define the activation conditions</h3>
+        <p>Choose the conditions under which your messages should be sent.</p>
+        <p>The central mechanism is a configurable check-in countdown.</p>
+        <p>You determine the initial deadline and how much each successful check-in postpones the next activation.</p>
+        <p>Additional trigger conditions are available, including scheduled date and time, failed password attempts and authorised remote SMS commands, with advanced AND/OR logic.</p>
+      </div>
+      <div class="card">
+        <h3><span class="num">3</span>Check in to postpone delivery</h3>
+        <p>As long as you can confirm your status, simply perform your check-in in the application.</p>
+        <p>Each valid check-in postpones the configured deadline.</p>
+        <p><strong>No check-in means the countdown continues.</strong></p>
+        <p>A check-in cannot be performed remotely through an SMS command.</p>
+      </div>
+      <div class="card">
+        <h3><span class="num">4</span>Automatic message delivery</h3>
+        <p>When the configured activation conditions are met, Legatum attempts to deliver the prepared communications through SMS and email.</p>
+        <p>The application operates autonomously on the device, without requiring you to compose or manually send the messages at that moment.</p>
+        <p>If the device is temporarily unavailable, delivery may be delayed or prevented depending on its operating conditions.</p>
+      </div>
+    </div>
     <div class="shots">
-      <figure><img src="assets/screenshots/01-armed.png" alt="Armed screen with the countdown, Check in and Disarm" loading="lazy"><figcaption>Check in, hold the timer</figcaption></figure>
-      <figure><img src="assets/screenshots/02-message.png" alt="Guided setup: the alert message and its recipients" loading="lazy"><figcaption>Your message, your trusted contacts</figcaption></figure>
-      <figure><img src="assets/screenshots/03-alerts.png" alt="List of alerts, each ready to be armed" loading="lazy"><figcaption>Several alerts, arm the one you need</figcaption></figure>
+      <figure><img src="assets/screenshots/02-message.png" alt="Guided setup: the message and its recipients" loading="lazy"><figcaption>Prepare your messages</figcaption></figure>
+      <figure><img src="assets/screenshots/03-alerts.png" alt="The list of alerts, each ready to be armed" loading="lazy"><figcaption>Keep multiple configurations available</figcaption></figure>
     </div>
   </section>
 
   <section>
-    <h2>Who it's for</h2>
-    <p class="lead">For anyone who may be out of reach when it counts.</p>
-    <div class="grid">
-      <div class="card">
-        <h3><i style="background:var(--green)"></i>Solo explorers &amp; hikers</h3>
-        <p>Arm an alert that fires if you don't check in within the time you set, so your contacts are warned automatically if something happens to you.</p>
-      </div>
-      <div class="card">
-        <h3><i style="background:var(--gold)"></i>Lone workers in remote sites</h3>
-        <p>Before a potentially dangerous task, set an alert that goes out if you're not back safe within the window you planned.</p>
-      </div>
-      <div class="card">
-        <h3><i style="background:var(--blue)"></i>A dedicated, remote-driven device</h3>
-        <p>Keep a timed alert on a spare phone left at home, plugged in: arm it, ask for its status or fire it from afar with a simple text message — no signal needed where you're going.</p>
-      </div>
-    </div>
-  </section>
-
-  <section>
-    <h2>How it works</h2>
-    <p class="lead">Four steps, then it waits.</p>
-    <div class="grid">
-      <div class="card">
-        <h3><i style="background:var(--gold)"></i>1 · Write your alert</h3>
-        <p>Write the messages and add the contacts who should receive them.</p>
-      </div>
-      <div class="card">
-        <h3><i style="background:var(--blue)"></i>2 · Choose when</h3>
-        <p>A recurring check-in — you choose the first deadline and how long each check-in postpones it — a date and time, failed access attempts, or a combination.</p>
-      </div>
-      <div class="card">
-        <h3><i style="background:var(--green)"></i>3 · Check in</h3>
-        <p>Whenever you're OK, check in with your password — in the app, or from the reminder notification that opens it — and the alert is postponed.</p>
-      </div>
-      <div class="card">
-        <h3><i style="background:var(--slate)"></i>4 · It delivers</h3>
-        <p>If the conditions you set are met, your alert goes out automatically, by SMS and email. If the phone was off at that moment, it goes out two minutes after it is switched on again, unless you check in first.</p>
-      </div>
-    </div>
-  </section>
-
-  <section>
-    <h2>Thirty languages</h2>
-    <p class="lead">The whole app is localised — not only the interface. Pick yours and everything follows.</p>
-    <ul class="langs">
-      <li>English</li><li>Italiano</li><li>Español</li><li>Français</li><li>Deutsch</li><li>Português</li><li>Русский</li><li>中文</li><li>日本語</li><li>한국어</li><li>العربية</li><li>বাংলা</li><li>اردو</li><li>हिन्दी</li><li>Bahasa Indonesia</li><li>Kiswahili</li><li>मराठी</li><li>తెలుగు</li><li>Türkçe</li><li>தமிழ்</li><li>Tiếng Việt</li><li>ਪੰਜਾਬੀ</li><li>ગુજરાતી</li><li>فارسی</li><li>Polski</li><li>Українська</li><li>Nederlands</li><li>ไทย</li><li>Română</li><li>Ελληνικά</li>
+    <h2>Remote activation by SMS</h2>
+    <p class="sub">Control your device from a distance</p>
+    <p>Legatum also supports authorised remote commands through SMS.</p>
+    <p>This allows you to keep the application configured on a dedicated Android phone and activate it remotely when necessary.</p>
+    <p>Available commands include:</p>
+    <ul class="cmds">
+      <li><span class="ico slate"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6"/><path d="M12 7.3v.4"/></svg></span>Request the device's current status.</li>
+      <li><span class="ico gold"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 17v-6a6 6 0 0112 0v6l2 2H4z"/><path d="M10 22h4"/></svg></span>Arm the configured alert.</li>
+      <li><span class="ico blue"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 3L10 14"/><path d="M21 3l-7 18-4-7-7-4z"/></svg></span>Trigger immediate message delivery using the SEND command.</li>
     </ul>
+    <p style="margin-top:18px">Remote commands work only when explicitly enabled and are restricted to authorised telephone numbers and a dedicated password.</p>
+    <div class="note">
+      <p><strong>An important security distinction: remote activation is possible, but remote check-in and remote disarming are deliberately not supported.</strong></p>
+      <p>An SMS must never be treated as proof that the owner is safe or operational. A message could be read, intercepted or reused by someone else.</p>
+      <p>This makes the separation between remote activation and personal check-in an important security feature.</p>
+    </div>
   </section>
 
   <section>
-    <h2>Your data stays yours</h2>
-    <p class="lead">No account on our side, no sign-up, no profile. Everything you create lives on your phone, encrypted. There is no server of ours to hold it.</p>
-    <div class="grid">
+    <h2>Delivery channels</h2>
+    <div class="grid two">
       <div class="card">
-        <h3><i style="background:var(--blue)"></i>Sending email through your account</h3>
-        <p>The app asks Google for one permission only — "send email on your behalf" — and uses it solely to send the messages you configured. It never reads, imports or stores your other mail, and the access token stays encrypted on your device. Details in the <a href="privacy.html#google-user-data">Privacy Policy, section “Google user data”</a>.</p>
+        <h3><span class="ico gold"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8"/><path d="M8 12h5"/></svg></span>SMS – Direct from your phone</h3>
+        <p>Messages are sent directly from the device using its own SIM and telephone number.</p>
+        <p>No third-party SMS gateway or Legatum server is involved.</p>
+        <p>SMS delivery requires cellular network availability and the necessary device and operator services.</p>
       </div>
       <div class="card">
-        <h3><i style="background:var(--gold)"></i>Sending text from your number</h3>
-        <p>SMS alerts are sent from your own phone number, straight from the device. No third-party gateway, no server in between.</p>
+        <h3><span class="ico blue"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span>Email – Through your own Google account</h3>
+        <p>Legatum can send messages using your connected Google account.</p>
+        <p>The application requests permission to send email on your behalf. It does not read, import or manage your inbox.</p>
+        <p>The messages are prepared in advance and sent according to your configured conditions.</p>
       </div>
     </div>
-    <div class="note">
-      <p><strong>Important — please read.</strong> Legatum DeadDrop runs entirely on your device and depends on it. Delivery cannot be guaranteed if the phone is switched off, out of battery, restarted and not yet unlocked, out of signal, or stopped by the system from running in the background. It is a personal safety tool — not a guaranteed or life-critical alerting service, and not a substitute for emergency services. Please read the in-app notes and the <a href="terms.html">Terms of Service</a> before relying on it.</p>
+    <p style="margin-top:18px">Using two communication channels provides an additional delivery option, although neither channel is guaranteed to work in every situation.</p>
+  </section>
+
+  <section>
+    <h2>Your location, your choice</h2>
+    <p>You can optionally include geographical information in your messages.</p>
+    <p>Choose between:</p>
+    <ul class="cmds">
+      <li><span class="ico green"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-11a7 7 0 10-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span>A fixed location selected manually on a map.</li>
+      <li><span class="ico blue"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7"/><path d="M12 2v4"/><path d="M12 18v4"/><path d="M2 12h4"/><path d="M18 12h4"/><circle cx="12" cy="12" r="1.5"/></svg></span>Your current geographical position at the moment of sending.</li>
+    </ul>
+    <p style="margin-top:18px">This can provide recipients with useful information about where you were expected to be or where you were when the message was generated.</p>
+    <p>Location availability depends on the device's location services and operating conditions.</p>
+  </section>
+
+  <section>
+    <h2>Privacy and data security</h2>
+    <div class="grid two">
+      <div class="card wide">
+        <h3><span class="ico green"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg></span>Your information stays on your device</h3>
+        <p>Legatum is designed to operate locally.</p>
+        <ul>
+          <li>No Legatum account is required.</li>
+          <li>No Legatum cloud server stores your messages.</li>
+          <li>Your contacts and prepared communications remain on your device.</li>
+          <li>Sensitive information is encrypted using AES-256-GCM.</li>
+          <li>Encryption keys are derived using Argon2id.</li>
+          <li>Access is protected by your password, with optional fingerprint authentication.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3><span class="ico blue"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0116 0"/></svg></span>Your Google account remains yours</h3>
+        <p>Google access is limited to the permission required to send configured emails on your behalf.</p>
+        <p>Legatum does not read or import your other email messages.</p>
+        <p><a href="privacy.html#google-user-data">Privacy Policy – Google user data</a></p>
+      </div>
+      <div class="card">
+        <h3><span class="ico gold"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg></span>Your telephone number remains yours</h3>
+        <p>SMS messages are sent directly from your own device and SIM.</p>
+        <p>There is no intermediate SMS delivery platform operated by Legatum.</p>
+      </div>
     </div>
+  </section>
+
+  <section>
+    <h2>Important: operational limitations and user responsibility</h2>
+    <div class="warn">
+      <div class="head">
+        <span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l10 18H2z"/><path d="M12 10v5"/><path d="M12 17.8v.4"/></svg></span>
+        <p><strong>Legatum is a personal, supplementary communication tool. It is not a certified emergency system, a guaranteed alert service or a life-critical communication system.</strong></p>
+      </div>
+      <p>It does not replace emergency services, professional communication equipment, workplace safety procedures, police communication systems or military operational protocols.</p>
+      <p>Its operation and message delivery depend on several factors, including:</p>
+      <ul>
+        <li>Device availability and battery charge.</li>
+        <li>Android operating system restrictions.</li>
+        <li>Background execution and power-management settings.</li>
+        <li>Mobile network coverage and operator services.</li>
+        <li>SIM availability and SMS functionality.</li>
+        <li>Internet connectivity and Google email service availability.</li>
+        <li>Device restarts, security locks and other system restrictions.</li>
+      </ul>
+      <p><strong>No guarantee of operation, activation or message delivery is provided.</strong></p>
+      <p>Users are responsible for configuring, testing and periodically verifying the application under the same conditions, environment and operational circumstances in which they intend to use it.</p>
+      <p>This requirement is particularly important for professional, law enforcement and military applications.</p>
+      <p>A successful test under ordinary conditions does not guarantee successful operation in a different environment.</p>
+      <p>Legatum must always be considered an additional precaution, never the sole means of personal protection, communication or emergency notification.</p>
+      <p style="margin-bottom:0">A missed check-in does not necessarily mean that the user is in danger. It means only that the expected confirmation has not been received.</p>
+    </div>
+  </section>
+
+  <section class="closing">
+    <h2 style="display:inline-block">Designed for independence</h2>
+    <p>Legatum is free to use, contains no advertisements and does not track its users.</p>
+    <p>It is available in 30 languages and is designed to work without a Legatum account or central server.</p>
+    <p>The application is intended to give individuals greater control over what happens to their communications when they are unable to act themselves.</p>
+    <p class="big">Prepare in advance. Check in when you can. Let your messages speak when you cannot.</p>
   </section>
 </main>
+<div class="sign">
+  <img src="assets/icon.png" alt="">
+  <h2>Legatum DeadDrop</h2>
+  <p class="tag">Your messages. Your conditions. Your control.</p>
+  <p>Android application · Free · No ads · No tracking</p>
+</div>
 <footer>
   <div class="wrap">
     <nav>
       <a href="privacy.html">Privacy Policy</a>
       <a href="terms.html">Terms of Service</a>
-      <a href="mailto:ethicalheritage@gmail.com">Contact</a>
+      <span>Contact: <a href="mailto:ethicalheritage@gmail.com">ethicalheritage@gmail.com</a></span>
     </nav>
-    <div>Legatum DeadDrop is an Android app. No ads, no tracking, no account on our side. © 2026 Ethic4</div>
+    <div>© 2026 Ethic4</div>
   </div>
 </footer>
 </body>
