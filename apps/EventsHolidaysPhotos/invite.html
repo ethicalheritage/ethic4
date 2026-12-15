@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Invito · Events &amp; Holidays Photos</title>
+<style>
+  :root { color-scheme: light dark; }
+  body { font-family: -apple-system, Roboto, "Segoe UI", sans-serif; font-size: 17px; line-height: 1.6; color: #111; background: #fff; margin: 0; padding: 20px 18px 40px; max-width: 720px; }
+  h1 { font-size: 24px; margin: 18px 0 4px; }
+  p { margin: 8px 0; }
+  .muted, small { color: #666; font-size: 14px; display: block; margin: 12px 0; }
+  a { color: #1D4ED8; }
+  header { display: flex; align-items: center; gap: 12px; font-weight: 700; }
+  .action, button { display: block; width: 100%; max-width: 420px; margin: 12px 0; padding: 14px; border-radius: 10px; border: 1px solid #1D4ED8; background: #1D4ED8; color: #fff; font: inherit; font-weight: 700; text-align: center; text-decoration: none; cursor: pointer; }
+  .secondary { background: transparent; color: #1D4ED8; }
+  a:focus-visible, button:focus-visible { outline: 3px solid #1D4ED8; outline-offset: 3px; }
+  @media (prefers-color-scheme: dark) {
+    body { color: #eee; background: #111; }
+    .muted, small { color: #aaa; }
+    a { color: #93c5fd; }
+    .action, button { background: #93c5fd; border-color: #93c5fd; color: #111; }
+    .secondary { background: transparent; color: #93c5fd; }
+  }
+</style>
+</head>
+<body>
+<main>
+<header><svg width="48" height="48" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="14" fill="#173837"/><path d="M7 17h8l3-5h12l3 5h8v20H7Z" fill="#ffb57d"/><circle cx="24" cy="26" r="8" fill="#173837"/><circle cx="27" cy="23" r="2" fill="#fff9ee"/></svg>Events &amp; Holidays Photos</header>
+<h1 id="heading">Open your invitation</h1>
+<p id="status" role="status">Use the full link you received. If it is incomplete, ask the organizer to share it again.</p>
+<section id="options" hidden>
+<a class="action" id="open">Open in the Android app</a>
+<a class="action secondary" id="play" rel="noreferrer">Install from Google Play</a>
+<small id="note">If you install from this link, Google Play receives the invitation code, which can include the organizer address. After installing, tap «Open». If the invitation does not appear, go back to the message and tap the event link again.</small>
+<button class="secondary" id="copy" type="button">Copy the code</button>
+<small id="feedback" aria-live="polite"></small>
+</section>
+<footer><a href="index.html" id="about">About the app</a> · <a href="privacy.html">Privacy</a></footer>
+</main>
+<script>
+// Il codice resta nel frammento (#): il browser non lo invia al sito. Nessuna richiesta di rete.
+const code = location.hash.slice(1);
+const byId = id => document.getElementById(id);
+// Inglese come il resto di ethic4.com, italiano sui telefoni in italiano.
+const en = !/^it\b/i.test(navigator.language || '');
+const T = en ? {
+  heading: 'Open your invitation', bad: 'Use the full link you received. If it is incomplete, ask the organizer to share it again.',
+  ok: 'Before joining, check the event and the organizer in the app. Opening this link sends no photos.',
+  group: 'This is a group QR. In the app you will send a request to the organizer, who approves it. Only then can you take photos.',
+  open: 'Open in the Android app', play: 'Install from Google Play', copy: 'Copy the code',
+  note: 'If you install from this link, Google Play receives the invitation code, which can include the organizer address. After installing, tap «Open». If the invitation does not appear, go back to the message and tap the event link again.',
+  copied: 'Code copied. Open the app and choose Join.', nocopy: 'Copy the full link from the message and paste it in Join.', about: 'About the app'
+} : {
+  heading: 'Apri il tuo invito', bad: 'Usa il link completo ricevuto. Se è incompleto, chiedi all’organizzatore di condividerlo di nuovo.',
+  ok: 'Prima di partecipare verifica nell’app l’evento e l’organizzatore. Aprire il link non invia foto.',
+  group: 'Questo è un QR di gruppo. Nell’app invierai una richiesta all’organizzatore, che la approva. Solo dopo potrai fotografare.',
+  open: 'Apri nell’app Android', play: 'Installa da Google Play', copy: 'Copia il codice',
+  note: 'Se installi da questo link, Google Play riceve il codice dell’invito, che può includere l’indirizzo dell’organizzatore. Dopo l’installazione tocca «Apri». Se l’invito non appare, torna al messaggio e tocca di nuovo il link dell’evento.',
+  copied: 'Codice copiato. Apri l’app e scegli Partecipa.', nocopy: 'Copia il link completo dal messaggio e incollalo in Partecipa.', about: 'Informazioni sull’app'
+};
+document.documentElement.lang = en ? 'en' : 'it';
+byId('heading').textContent = T.heading; byId('status').textContent = T.bad;
+byId('open').textContent = T.open; byId('play').textContent = T.play; byId('copy').textContent = T.copy;
+byId('note').textContent = T.note; byId('about').textContent = T.about;
+// Formati: EVHP2 invito personale, EVHPG2 QR di gruppo, EVHP1 ed EVHPD1 solo nelle build di prova.
+if (code.length <= 1600 && /^EVHP(?:G2|2|D1|1)[.][A-Za-z0-9_-]+$/.test(code)) {
+  byId('status').textContent = code.startsWith('EVHPG2.') ? T.group : T.ok;
+  // In un indirizzo intent: il primo # apre i parametri, quindi il codice passa come parametro c.
+  byId('open').href = 'intent://ethic4.com/apps/EventsHolidaysPhotos/invite.html?c=' + encodeURIComponent(code) + '#Intent;scheme=https;package=com.evhp.app;end';
+  byId('play').href = 'https://play.google.com/store/apps/details?id=com.evhp.app&referrer=' + encodeURIComponent('evhp=' + code);
+  byId('options').hidden = false;
+  byId('copy').onclick = async () => {
+    try { await navigator.clipboard.writeText(code); byId('feedback').textContent = T.copied; }
+    catch { byId('feedback').textContent = T.nocopy; }
+  };
+}
+</script>
+</body>
+</html>

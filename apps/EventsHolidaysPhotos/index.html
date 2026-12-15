@@ -1,0 +1,465 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Events &amp; Holidays Photos — Every guest's photos, in one place.</title>
+<meta name="description" content="Events &amp; Holidays Photos collects the photos of a wedding, a party or a trip from every guest's phone into the organizer's Google Drive. Invite your guests, they take the photos, each guest's photos arrive in their own folder.">
+<link rel="icon" type="image/png" href="assets/icon-192.png">
+<link rel="apple-touch-icon" href="assets/icon.png">
+<meta property="og:title" content="Events &amp; Holidays Photos">
+<meta property="og:description" content="Every guest's photos, in one place. Invite your guests. They take the photos. You find them in your Google Drive.">
+<meta property="og:image" content="assets/feature.png">
+<meta property="og:type" content="website">
+<style>
+  :root {
+    color-scheme: light dark;
+    --bg: #fbf7f0;
+    --surface: #ffffff;
+    --text: #1b2226;
+    --muted: #5a6468;
+    --accent: #c4500f;
+    --accent-soft: #fdeedd;
+    --line: #ece3d4;
+    --hero-bg: #16292f;
+    --hero-text: #f6f1e7;
+    --hero-accent: #ffc36d;
+    --hero-muted: #a9bcc0;
+    --orange: #e8651a;
+    --sun: #f2a93b;
+    --teal: #1f7f86;
+    --petrol: #213c47;
+    --rose: #d9645a;
+    --warn-bg: #fdf3e1;
+    --warn-line: #ecc98a;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0c1416;
+      --surface: #142125;
+      --text: #eef2f1;
+      --muted: #a5b3b5;
+      --accent: #ffa96b;
+      --accent-soft: #2a2118;
+      --line: #24363b;
+      --hero-bg: #0c1416;
+      --petrol: #9fc3cc;
+      --warn-bg: #261d0f;
+      --warn-line: #6b5426;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, Roboto, "Segoe UI", sans-serif;
+    font-size: 17px;
+    line-height: 1.6;
+    color: var(--text);
+    background: var(--bg);
+  }
+  a { color: var(--accent); }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 0 20px; }
+
+  /* hero */
+  header {
+    background: radial-gradient(ellipse at 20% 0%, #2c4f57 0%, var(--hero-bg) 65%);
+    color: var(--hero-text);
+    padding: 56px 0 64px;
+  }
+  .hero { display: flex; align-items: center; gap: 36px; flex-wrap: wrap; }
+  .hero > img { width: 148px; height: 148px; border-radius: 34px; box-shadow: 0 18px 48px rgba(0,0,0,.45); }
+  .hero > div { flex: 1 1 420px; min-width: 0; }
+  .hero h1 { font-size: 52px; line-height: 1.05; margin: 0; letter-spacing: 1px; }
+  .hero .tag { font-size: 26px; line-height: 1.25; color: var(--hero-accent); margin: 10px 0 14px; }
+  .hero .pitch { color: var(--hero-text); font-weight: 600; margin: 0; max-width: 620px; font-size: 18px; }
+  .badges { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 22px; }
+  .badge {
+    font-size: 14px; padding: 5px 12px; border-radius: 999px;
+    border: 1px solid rgba(255,255,255,.18); color: var(--hero-text);
+  }
+  .dots { display: inline-flex; gap: 6px; margin-right: 8px; vertical-align: middle; }
+  .dots i { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+
+  /* sections */
+  main section { padding: 52px 0 8px; }
+  h2 {
+    font-size: 24px; line-height: 1.25; margin: 0 0 14px; text-transform: uppercase; letter-spacing: 1.5px;
+    padding-left: 14px; border-left: 4px solid var(--orange);
+  }
+  .sub { font-size: 21px; font-weight: 600; margin: 0 0 10px; }
+  .lead { font-size: 20px; color: var(--muted); margin: 0 0 8px; max-width: 760px; }
+  main p { margin: 0 0 12px; max-width: 760px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(270px, 100%), 1fr)); gap: 18px; margin-top: 22px; }
+  .grid.two { grid-template-columns: repeat(auto-fit, minmax(min(400px, 100%), 1fr)); }
+  .card {
+    background: var(--surface); border: 1px solid var(--line); border-radius: 18px;
+    padding: 22px 24px;
+  }
+  .card h3 { margin: 0 0 10px; font-size: 19px; line-height: 1.3; display: flex; align-items: center; gap: 14px; }
+  .card p { margin: 0 0 10px; color: var(--muted); max-width: none; }
+  .card p:last-child, .card ul:last-child { margin-bottom: 0; }
+  .card ul { margin: 0 0 10px; padding-left: 20px; color: var(--muted); }
+  .card li { margin: 4px 0; }
+  .card strong { color: var(--text); }
+  .card.wide { grid-column: 1 / -1; }
+  .card.wide ul { columns: 2; column-gap: 40px; }
+  .card.wide li { break-inside: avoid; }
+
+  /* drawn icons */
+  .ico {
+    flex: none; width: 46px; height: 46px; border-radius: 13px; background: var(--accent-soft);
+    display: inline-flex; align-items: center; justify-content: center; color: var(--accent);
+  }
+  .ico svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .ico.orange { color: var(--orange); } .ico.sun { color: var(--sun); } .ico.teal { color: var(--teal); }
+  .ico.petrol { color: var(--petrol); } .ico.rose { color: var(--rose); }
+  .num {
+    flex: none; width: 34px; height: 34px; border-radius: 50%; background: var(--hero-bg); color: var(--hero-accent);
+    display: inline-flex; align-items: center; justify-content: center; font-weight: 700; font-size: 17px;
+  }
+
+  /* intro: text beside the feature picture */
+  .intro { display: flex; gap: 40px; align-items: center; flex-wrap: wrap; }
+  .intro > div { flex: 1 1 400px; min-width: 0; }
+  .intro p { font-size: 19px; }
+  .intro figure { margin: 0 auto; flex: 1 1 380px; max-width: 460px; }
+  .intro figure img {
+    width: 100%; border-radius: 22px; border: 1px solid var(--line);
+    box-shadow: 0 10px 30px rgba(40,24,8,.18); display: block;
+  }
+
+  /* the journey of a photo, drawn */
+  .flow { display: flex; gap: 0; margin: 26px 0 6px; flex-wrap: wrap; }
+  .flow div {
+    flex: 1 1 150px; position: relative; text-align: center; padding: 46px 8px 0; font-size: 15px; color: var(--muted);
+  }
+  .flow div::before {
+    content: ""; position: absolute; top: 17px; left: 0; right: 0; height: 3px; background: var(--line);
+  }
+  .flow div:first-child::before { left: 50%; } .flow div:last-child::before { right: 50%; }
+  .flow i {
+    position: absolute; top: 4px; left: 50%; margin-left: -15px; width: 30px; height: 30px; border-radius: 50%;
+    background: var(--orange); color: #fff; font-style: normal; font-weight: 700; line-height: 30px; font-size: 16px; text-align: center;
+  }
+  .flow .sun i { background: var(--sun); } .flow .teal i { background: var(--teal); } .flow .petrol i { background: #3b5a66; }
+  .flow strong { display: block; color: var(--text); }
+
+  /* drawn phones */
+  .shots { display: flex; gap: 28px; justify-content: safe center; overflow-x: auto; padding: 8px 2px 18px; margin-top: 26px; scroll-snap-type: x mandatory; }
+  .shots figure { margin: 0; flex: 0 0 auto; scroll-snap-align: start; text-align: center; }
+  .shots svg { width: 220px; height: auto; display: block; filter: drop-shadow(0 10px 22px rgba(40,24,8,.18)); }
+  .shots figcaption { font-size: 14px; color: var(--muted); margin-top: 8px; max-width: 220px; }
+
+  .note {
+    background: var(--accent-soft); border-radius: 18px; padding: 20px 24px; margin-top: 22px;
+  }
+  .note p { margin: 6px 0; max-width: none; }
+  .principle { font-size: 22px; font-weight: 700; text-align: center; padding: 26px 24px; }
+  .cmds { list-style: none; padding: 0; margin: 18px 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr)); gap: 14px; }
+  .cmds li {
+    background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 14px 16px;
+    display: flex; align-items: center; gap: 14px;
+  }
+
+  /* limitations */
+  .warn {
+    background: var(--warn-bg); border: 1px solid var(--warn-line); border-left: 6px solid var(--orange);
+    border-radius: 18px; padding: 24px 26px; margin-top: 8px;
+  }
+  .warn p { max-width: none; }
+  .warn ul { margin: 0 0 12px; padding-left: 22px; }
+  .warn li { margin: 4px 0; }
+  .warn .head { display: flex; gap: 14px; align-items: flex-start; margin-bottom: 6px; }
+  .warn .head p { margin: 0; font-size: 18px; }
+  .warn .ico { background: transparent; color: var(--orange); width: 40px; height: 40px; }
+  .warn .ico svg { width: 34px; height: 34px; }
+
+  /* closing */
+  .closing { text-align: center; }
+  .closing p { margin-left: auto; margin-right: auto; }
+  .closing .big { font-size: 24px; font-weight: 700; margin-top: 22px; }
+  .sign {
+    margin-top: 56px; background: radial-gradient(ellipse at 50% 0%, #2c4f57 0%, var(--hero-bg) 70%); color: var(--hero-text);
+    text-align: center; padding: 44px 20px 40px;
+  }
+  .sign img { width: 72px; height: 72px; border-radius: 17px; box-shadow: 0 10px 28px rgba(0,0,0,.45); }
+  .sign h2 { border: 0; padding: 0; margin: 14px 0 6px; text-transform: none; letter-spacing: 1px; font-size: 28px; }
+  .sign .tag { color: var(--hero-accent); font-size: 20px; font-weight: 600; margin: 0 0 10px; }
+  .sign p { margin: 0; color: var(--hero-muted); }
+
+  footer { padding: 24px 0 40px; color: var(--muted); font-size: 15px; }
+  footer nav { display: flex; gap: 20px; flex-wrap: wrap; margin-bottom: 8px; }
+
+  @media (max-width: 600px) {
+    header { padding: 40px 0 44px; }
+    .hero { gap: 22px; }
+    .hero > img { width: 104px; height: 104px; border-radius: 24px; }
+    .hero h1 { font-size: 40px; }
+    .hero .tag { font-size: 21px; }
+    h2 { font-size: 20px; letter-spacing: 1px; }
+    .shots svg { width: 180px; }
+    .shots figcaption { max-width: 180px; }
+    .card.wide ul { columns: 1; }
+    .flow { flex-direction: column; gap: 14px; }
+    .flow div { flex: none; text-align: left; padding: 4px 0 4px 46px; min-height: 38px; }
+    .flow div::before { display: none; }
+    .flow i { left: 0; margin-left: 0; }
+    .principle { font-size: 19px; }
+    .closing .big { font-size: 20px; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap hero">
+    <img src="assets/icon.png" alt="Events &amp; Holidays Photos logo">
+    <div>
+      <h1>Events &amp; Holidays Photos</h1>
+      <div class="tag">Every guest's photos, in one place.</div>
+      <p class="pitch">Invite your guests. They take the photos. You find them in your Google Drive.</p>
+      <div class="badges">
+        <span class="badge"><span class="dots"><i style="background:var(--orange)"></i><i style="background:var(--sun)"></i><i style="background:var(--teal)"></i><i style="background:#3b5a66"></i></span>Android</span>
+        <span class="badge">Free to join</span>
+        <span class="badge">No ads</span>
+        <span class="badge">No tracking</span>
+        <span class="badge">English and Italian</span>
+        <span class="badge">No server of ours: just Google Drive</span>
+      </div>
+    </div>
+  </div>
+</header>
+<main class="wrap">
+  <section>
+    <div class="intro">
+      <div>
+        <p>One guest catches the first dance, another the laughter at the next table, someone else the sunset on the last evening of the trip.</p>
+        <p>Events &amp; Holidays Photos collects the photos of a wedding, a party or a holiday from every guest's phone into one place: the organizer's Google Drive.</p>
+        <p>Guests join with an invitation or a QR code and take the photos in the app. Each guest's photos arrive in their own folder, and the originals stay in their gallery.</p>
+        <p><strong>Nobody has to chase anyone for photos after the party.</strong></p>
+      </div>
+      <figure><img src="assets/feature.png" alt="Events &amp; Holidays Photos: two instant photos of a party and a seaside holiday"></figure>
+    </div>
+  </section>
+
+  <section>
+    <h2>Why it exists</h2>
+    <p>After every event the photos end up scattered across dozens of phones.</p>
+    <p>Some are sent in group chats, compressed and stripped of their quality. Others are promised and never arrive. The best ones often stay in the gallery of someone you barely know.</p>
+    <p>Events &amp; Holidays Photos is built on a simple principle:</p>
+    <div class="note principle">Agree on where the photos go before the event, not after.</div>
+    <p style="margin-top:18px">The organizer prepares the destination, the guests accept it once, and from then on every photo taken in the app finds its own way there.</p>
+  </section>
+
+  <section>
+    <h2>Made for the moments you share</h2>
+    <div class="grid two">
+      <div class="card">
+        <h3><span class="ico rose"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 017-2.6A4 4 0 0119 10c0 5.6-7 10-7 10z"/></svg></span>Weddings</h3>
+        <p>The ceremony, the speeches, the dancing: seen from every table at once.</p>
+        <p>The couple receives every guest's view of the day, each in its own folder, in full quality.</p>
+      </div>
+      <div class="card">
+        <h3><span class="ico sun"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21h14"/><path d="M7 21v-7h10v7"/><path d="M5 14h14"/><path d="M12 14V9"/><path d="M12 6.5c.8-.8.8-2 0-3-.8 1-.8 2.2 0 3z"/></svg></span>Parties and birthdays</h3>
+        <p>Birthdays, anniversaries, graduations, family reunions.</p>
+        <p>Print a QR code for the table or the door: whoever scans it asks to join, and the organizer approves.</p>
+      </div>
+      <div class="card">
+        <h3><span class="ico teal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18h18"/><path d="M6 18l6-12 6 12"/><path d="M12 6v12"/><path d="M3 21c2 0 2-1.5 4.5-1.5S10 21 12 21s2-1.5 4.5-1.5S19 21 21 21"/></svg></span>Holidays and trips</h3>
+        <p>A week with friends, a school trip, a journey in a group.</p>
+        <p>Photos can be taken without a connection: they wait on the phone and are uploaded when the network comes back.</p>
+      </div>
+      <div class="card">
+        <h3><span class="ico petrol"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="8" r="3"/><circle cx="16" cy="8" r="3"/><path d="M2 20a6 6 0 0112 0"/><path d="M10 20a6 6 0 0112 0"/></svg></span>Gatherings and associations</h3>
+        <p>Club outings, ceremonies, community days, team events.</p>
+        <p>Every participant uses their own Google account: nobody shares passwords and nobody sees the rest of anyone's Drive.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>How it works</h2>
+    <p class="lead">The journey of a photo, in four steps.</p>
+    <div class="flow" aria-hidden="true">
+      <div><i>1</i><strong>Create</strong>the event folder in your Drive</div>
+      <div class="sun"><i>2</i><strong>Invite</strong>a link or a QR code</div>
+      <div class="teal"><i>3</i><strong>Take photos</strong>in the app, even offline</div>
+      <div class="petrol"><i>➤</i><strong>Collect</strong>one folder per guest</div>
+    </div>
+    <div class="grid two">
+      <div class="card">
+        <h3><span class="num">1</span>Create the event</h3>
+        <p>Give the event a name and choose when it ends.</p>
+        <p>The app prepares a private event folder in your Google Drive. Only the people you let in will be able to upload to it.</p>
+      </div>
+      <div class="card">
+        <h3><span class="num">2</span>Invite your guests</h3>
+        <p>Send a personal invitation with any messaging app, or show a group QR code at the event.</p>
+        <p>Whoever scans the group QR code asks to join: the request reaches you as a reply message or as a QR code shown to you in person, and you approve it.</p>
+      </div>
+      <div class="card">
+        <h3><span class="num">3</span>Guests take the photos</h3>
+        <p>Before joining, each guest sees who will receive the photos and accepts.</p>
+        <p>The event name stays in the camera. The originals stay in the guest's gallery, and uploads continue in the background, also after a connection drop.</p>
+        <p>Photos taken before the end of the event can still be uploaded for 24 hours afterwards.</p>
+      </div>
+      <div class="card">
+        <h3><span class="num">4</span>You collect them</h3>
+        <p>Each guest's photos arrive in their own folder inside your event folder.</p>
+        <p>Your app copies them into a private archive that only you control.</p>
+        <p><strong>When the event is over, the guests' access closes automatically.</strong></p>
+      </div>
+    </div>
+    <div class="shots">
+      <figure>
+        <svg viewBox="0 0 220 440" role="img" aria-label="Illustration: an invitation received in a message">
+          <rect x="2" y="2" width="216" height="436" rx="30" fill="#16292f"/>
+          <rect x="10" y="12" width="200" height="416" rx="22" fill="#fbf7f0"/>
+          <rect x="86" y="20" width="48" height="6" rx="3" fill="#16292f"/>
+          <rect x="24" y="54" width="120" height="10" rx="5" fill="#c9c1b3"/>
+          <rect x="24" y="84" width="172" height="150" rx="16" fill="#ffffff" stroke="#ece3d4"/>
+          <rect x="36" y="98" width="40" height="40" rx="10" fill="#e8651a"/>
+          <rect x="45" y="111" width="22" height="16" rx="3" fill="#1a1a1a"/><circle cx="56" cy="119" r="4.5" fill="#fff"/>
+          <rect x="86" y="102" width="96" height="10" rx="5" fill="#1b2226"/>
+          <rect x="86" y="120" width="70" height="8" rx="4" fill="#9aa3a6"/>
+          <rect x="36" y="152" width="148" height="8" rx="4" fill="#c9c1b3"/>
+          <rect x="36" y="168" width="120" height="8" rx="4" fill="#c9c1b3"/>
+          <rect x="36" y="192" width="148" height="28" rx="14" fill="#e8651a"/>
+          <text x="110" y="211" text-anchor="middle" font-family="Roboto, Segoe UI, sans-serif" font-size="13" font-weight="700" fill="#fff">Join the event</text>
+          <rect x="24" y="252" width="140" height="34" rx="14" fill="#fdeedd"/>
+          <rect x="36" y="265" width="100" height="8" rx="4" fill="#e0b98f"/>
+          <rect x="56" y="300" width="140" height="34" rx="14" fill="#ffffff" stroke="#ece3d4"/>
+          <rect x="68" y="313" width="90" height="8" rx="4" fill="#c9c1b3"/>
+        </svg>
+        <figcaption>An invitation, in any messaging app</figcaption>
+      </figure>
+      <figure>
+        <svg viewBox="0 0 220 440" role="img" aria-label="Illustration: the camera with the event name">
+          <rect x="2" y="2" width="216" height="436" rx="30" fill="#16292f"/>
+          <rect x="10" y="12" width="200" height="416" rx="22" fill="#1f2a2e"/>
+          <rect x="10" y="60" width="200" height="270" fill="#f6b46a"/>
+          <circle cx="150" cy="130" r="34" fill="#fde7b0"/>
+          <path d="M10 250 L70 190 L110 230 L150 180 L210 240 L210 330 L10 330 Z" fill="#1f7f86"/>
+          <path d="M10 290 Q60 270 110 290 T210 290 L210 330 L10 330 Z" fill="#16525a"/>
+          <rect x="86" y="20" width="48" height="6" rx="3" fill="#0d1416"/>
+          <rect x="44" y="34" width="132" height="20" rx="10" fill="rgba(0,0,0,.45)"/>
+          <text x="110" y="48" text-anchor="middle" font-family="Roboto, Segoe UI, sans-serif" font-size="11" font-weight="700" fill="#ffc36d">Anna &amp; Luca · Wedding</text>
+          <circle cx="110" cy="378" r="26" fill="#ffffff"/>
+          <circle cx="110" cy="378" r="20" fill="#e8651a"/>
+          <rect x="30" y="366" width="26" height="26" rx="6" fill="#f6b46a" stroke="#fff" stroke-width="2"/>
+          <rect x="152" y="366" width="44" height="24" rx="12" fill="rgba(255,255,255,.12)"/>
+          <text x="174" y="382" text-anchor="middle" font-family="Roboto, Segoe UI, sans-serif" font-size="11" font-weight="700" fill="#ffffff">12 ✓</text>
+        </svg>
+        <figcaption>The event name stays in the camera</figcaption>
+      </figure>
+      <figure>
+        <svg viewBox="0 0 220 440" role="img" aria-label="Illustration: the event folder with one folder per guest">
+          <rect x="2" y="2" width="216" height="436" rx="30" fill="#16292f"/>
+          <rect x="10" y="12" width="200" height="416" rx="22" fill="#fbf7f0"/>
+          <rect x="86" y="20" width="48" height="6" rx="3" fill="#16292f"/>
+          <text x="24" y="66" font-family="Roboto, Segoe UI, sans-serif" font-size="14" font-weight="700" fill="#1b2226">Anna &amp; Luca · Wedding</text>
+          <g font-family="Roboto, Segoe UI, sans-serif" font-size="12" fill="#1b2226">
+            <rect x="24" y="84" width="172" height="44" rx="12" fill="#fff" stroke="#ece3d4"/>
+            <path d="M36 98h10l3 3h13v15H36z" fill="#213c47"/><text x="72" y="111">Archive</text>
+            <rect x="24" y="138" width="172" height="44" rx="12" fill="#fff" stroke="#ece3d4"/>
+            <path d="M36 152h10l3 3h13v15H36z" fill="#e8651a"/><text x="72" y="165">Giulia</text><text x="184" y="165" text-anchor="end" fill="#5a6468">48</text>
+            <rect x="24" y="192" width="172" height="44" rx="12" fill="#fff" stroke="#ece3d4"/>
+            <path d="M36 206h10l3 3h13v15H36z" fill="#f2a93b"/><text x="72" y="219">Marco</text><text x="184" y="219" text-anchor="end" fill="#5a6468">31</text>
+            <rect x="24" y="246" width="172" height="44" rx="12" fill="#fff" stroke="#ece3d4"/>
+            <path d="M36 260h10l3 3h13v15H36z" fill="#1f7f86"/><text x="72" y="273">Sofia</text><text x="184" y="273" text-anchor="end" fill="#5a6468">67</text>
+            <rect x="24" y="300" width="172" height="44" rx="12" fill="#fff" stroke="#ece3d4"/>
+            <path d="M36 314h10l3 3h13v15H36z" fill="#d9645a"/><text x="72" y="327">Pietro</text><text x="184" y="327" text-anchor="end" fill="#5a6468">22</text>
+          </g>
+        </svg>
+        <figcaption>One folder per guest, in your Drive</figcaption>
+      </figure>
+    </div>
+    <p style="text-align:center;font-size:14px;color:var(--muted)">Illustrations. Screenshots of the app will be published with the first public release.</p>
+  </section>
+
+  <section>
+    <h2>Invitations</h2>
+    <p class="sub">Two ways to let people in</p>
+    <ul class="cmds">
+      <li><span class="ico orange"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 006 .5l3-3a4 4 0 00-5.7-5.7L12 7"/><path d="M14 10a4 4 0 00-6-.5l-3 3a4 4 0 005.7 5.7L12 17"/></svg></span>A personal invitation link, sent to one person.</li>
+      <li><span class="ico teal"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3z"/><path d="M20 14v.01"/><path d="M20 20h-3"/><path d="M14 20v.01"/></svg></span>A group QR code, printed or shown at the event.</li>
+      <li><span class="ico sun"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.2 7.8-8 9-4.8-1.2-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span>The organizer approves every request from the group QR code.</li>
+    </ul>
+    <p style="margin-top:18px">If the app is not installed yet, the invitation opens a page on this website that leads to Google Play and then straight back to the event.</p>
+    <div class="note">
+      <p><strong>An invitation carries the organizer's name and email address, so that guests know who will receive their photos.</strong></p>
+      <p>Share it only with the people you want to invite. A guest can rejoin with the same Google account until the event ends.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Privacy and data security</h2>
+    <div class="grid two">
+      <div class="card wide">
+        <h3><span class="ico teal"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg></span>Your photos go from the phones to Google Drive, and nowhere else</h3>
+        <p>Events &amp; Holidays Photos has no server of its own.</p>
+        <ul>
+          <li>No account with us is required: everyone uses their own Google account.</li>
+          <li>No server of ours stores, sees or forwards your photos.</li>
+          <li>The originals stay in each guest's gallery.</li>
+          <li>Each guest can upload only to their own folder.</li>
+          <li>Guests' access closes automatically when the event ends.</li>
+          <li>No advertising, no analytics, no tracking.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3><span class="ico orange"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3h8l5 9-4 7H7l-4-7z"/><path d="M8 3l9 16"/><path d="M16 3l-9 16"/></svg></span>The narrowest Google Drive permission</h3>
+        <p>The app uses only the Google Drive permission limited to the files it creates or that you select.</p>
+        <p>It cannot see, open or change anything else in your Drive.</p>
+        <p><a href="privacy.html#google-user-data">Privacy Policy – Google user data</a></p>
+      </div>
+      <div class="card">
+        <h3><span class="ico petrol"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0116 0"/></svg></span>Every guest stays in control</h3>
+        <p>Before joining, each guest sees who will receive the photos and decides.</p>
+        <p>Only photos taken in the app for that event are sent. The rest of the gallery is never read.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Good to know</h2>
+    <div class="warn">
+      <div class="head">
+        <span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6"/><path d="M12 7.3v.4"/></svg></span>
+        <p><strong>Events &amp; Holidays Photos is in private testing. Features and texts may change before the public release.</strong></p>
+      </div>
+      <ul>
+        <li>An Android phone and a Google account are needed to join or organize an event.</li>
+        <li>Photos are stored in Google Drive and use the storage of the Google accounts involved.</li>
+        <li>Uploads need an internet connection; photos taken offline wait on the phone.</li>
+        <li>Photos taken before the end of the event can be uploaded for 24 hours afterwards.</li>
+        <li>Guests own the photos they upload; the organizer keeps copies in the private archive.</li>
+      </ul>
+      <p style="margin-bottom:0">Joining an event is free. Creating events requires Creator, a monthly subscription managed by Google Play.</p>
+    </div>
+  </section>
+
+  <section class="closing">
+    <h2 style="display:inline-block">Designed for sharing, not for collecting data</h2>
+    <p>Events &amp; Holidays Photos contains no advertisements and does not track its users.</p>
+    <p>It works with the Google account and the Google Drive you already have, without a server of its own in between.</p>
+    <p class="big">Everyone takes the photos. Everyone's photos arrive. Nobody has to ask twice.</p>
+  </section>
+</main>
+<div class="sign">
+  <img src="assets/icon.png" alt="">
+  <h2>Events &amp; Holidays Photos</h2>
+  <p class="tag">Your event. Your guests. Your Drive.</p>
+  <p>Android application · Free to join · No ads · No tracking</p>
+</div>
+<footer>
+  <div class="wrap">
+    <nav>
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="terms.html">Terms of Service</a>
+      <span>Contact: <a href="mailto:ethicalheritage@gmail.com">ethicalheritage@gmail.com</a></span>
+    </nav>
+    <div>© 2026 Ethic4</div>
+  </div>
+</footer>
+</body>
+</html>
