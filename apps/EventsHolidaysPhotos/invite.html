@@ -34,14 +34,16 @@
 <p id="status" role="status">Use the full link you received. If it is incomplete, ask the organizer to share it again.</p>
 <section id="options" hidden>
 <a class="action" id="open">Open in the Android app</a>
-<a class="action secondary" id="play" rel="noreferrer">Install from Google Play</a>
-<small id="note">If you install from this link, Google Play receives the invitation code, which can include the organizer address. After installing, tap «Open». If the invitation does not appear, go back to the message and tap the event link again.</small>
+<a class="action secondary" id="play" href="EventsHolidaysPhotos.apk" download>Download the app for Android</a>
+<small id="note">Android asks to allow installing apps from this browser: allow it only for this download. After installing, go back to the message and tap the invitation link again.</small>
 <button class="secondary" id="copy" type="button">Copy the code</button>
 <small id="feedback" aria-live="polite"></small>
 </section>
 <footer><a href="index.html" id="about">About the app</a> · <a href="privacy.html">Privacy</a></footer>
 </main>
 <script>
+// UNICA RIGA DA CAMBIARE quando l'app sara' su Google Play: 'apk' (sideload, oggi) oppure 'play'.
+const DISTRIBUZIONE = 'play';
 // Il codice resta nel frammento (#): il browser non lo invia al sito. Nessuna richiesta di rete.
 const code = location.hash.slice(1);
 const byId = id => document.getElementById(id);
@@ -50,28 +52,38 @@ const en = !/^it\b/i.test(navigator.language || '');
 const T = en ? {
   heading: 'Open your invitation', bad: 'Use the full link you received. If it is incomplete, ask the organizer to share it again.',
   ok: 'Before joining, check the event and the organizer in the app. Opening this link sends no photos.',
-  group: 'This is a group QR. In the app you will send a request to the organizer, who approves it. Only then can you take photos.',
-  open: 'Open in the Android app', play: 'Install from Google Play', copy: 'Copy the code',
-  note: 'If you install from this link, Google Play receives the invitation code, which can include the organizer address. After installing, tap «Open». If the invitation does not appear, go back to the message and tap the event link again.',
+  group: 'Open the invitation in the app and join with your Google account. From then on, the photos you take with your phone camera during the event go to the organizer.',
+  open: 'Open in the Android app', play: 'Download the app for Android', store: 'Install from Google Play', copy: 'Copy the code',
+  storeNote: 'After installing, go back to the message and tap the invitation link again.',
+  note: 'Android asks to allow installing apps from this browser: allow it only for this download. After installing, go back to the message and tap the invitation link again.',
   copied: 'Code copied. Open the app and choose Join.', nocopy: 'Copy the full link from the message and paste it in Join.', about: 'About the app'
 } : {
   heading: 'Apri il tuo invito', bad: 'Usa il link completo ricevuto. Se è incompleto, chiedi all’organizzatore di condividerlo di nuovo.',
   ok: 'Prima di partecipare verifica nell’app l’evento e l’organizzatore. Aprire il link non invia foto.',
-  group: 'Questo è un QR di gruppo. Nell’app invierai una richiesta all’organizzatore, che la approva. Solo dopo potrai fotografare.',
-  open: 'Apri nell’app Android', play: 'Installa da Google Play', copy: 'Copia il codice',
-  note: 'Se installi da questo link, Google Play riceve il codice dell’invito, che può includere l’indirizzo dell’organizzatore. Dopo l’installazione tocca «Apri». Se l’invito non appare, torna al messaggio e tocca di nuovo il link dell’evento.',
+  group: 'Apri l’invito nell’app e aderisci con il tuo account Google. Da quel momento le foto che scatti con la fotocamera del telefono durante l’evento vanno all’organizzatore.',
+  open: 'Apri nell’app Android', play: 'Scarica l’app per Android', store: 'Installa da Google Play', copy: 'Copia il codice',
+  storeNote: 'Dopo l’installazione torna al messaggio e tocca di nuovo il collegamento dell’invito.',
+  note: 'Android chiede di consentire l’installazione di app da questo browser: consentila solo per questo scaricamento. Dopo l’installazione torna al messaggio e tocca di nuovo il collegamento dell’invito.',
   copied: 'Codice copiato. Apri l’app e scegli Partecipa.', nocopy: 'Copia il link completo dal messaggio e incollalo in Partecipa.', about: 'Informazioni sull’app'
 };
 document.documentElement.lang = en ? 'en' : 'it';
 byId('heading').textContent = T.heading; byId('status').textContent = T.bad;
 byId('open').textContent = T.open; byId('play').textContent = T.play; byId('copy').textContent = T.copy;
 byId('note').textContent = T.note; byId('about').textContent = T.about;
-// Formati: EVHP2 invito personale, EVHPG2 QR di gruppo, EVHP1 ed EVHPD1 solo nelle build di prova.
-if (code.length <= 1600 && /^EVHP(?:G2|2|D1|1)[.][A-Za-z0-9_-]+$/.test(code)) {
+// Su Play: il pulsante porta alla scheda dello Store con il codice nel referrer (l'app lo legge al primo avvio).
+if (DISTRIBUZIONE === 'play') {
+  byId('play').removeAttribute('download'); byId('play').textContent = T.store; byId('note').textContent = T.storeNote;
+  byId('play').href = 'https://play.google.com/store/apps/details?id=com.evhp.app&referrer=' + encodeURIComponent('evhp=' + code);
+}
+// Formati: EVHPG2 invito all'evento (album condiviso, 16 dicembre 2026 sera), EVHP2 invito personale emesso prima.
+// Distribuzione sideload (16 dicembre 2026): l'app si scarica dal sito, non da Play.
+// Pagina statica: nessuna richiesta di rete, il codice resta nel frammento (#) e non arriva al sito.
+if (code.length <= 1600 && /^EVHP(?:G2|2)[.][A-Za-z0-9_-]+$/.test(code)) {
   byId('status').textContent = code.startsWith('EVHPG2.') ? T.group : T.ok;
   // In un indirizzo intent: il primo # apre i parametri, quindi il codice passa come parametro c.
-  byId('open').href = 'intent://ethic4.com/apps/EventsHolidaysPhotos/invite.html?c=' + encodeURIComponent(code) + '#Intent;scheme=https;package=com.evhp.app;end';
-  byId('play').href = 'https://play.google.com/store/apps/details?id=com.evhp.app&referrer=' + encodeURIComponent('evhp=' + code);
+  // Senza app installata Chrome torna a questa pagina invece di aprire Play (R14 del collaudo del 16 dicembre).
+  byId('open').href = 'intent://ethic4.com/apps/EventsHolidaysPhotos/invite.html?c=' + encodeURIComponent(code) +
+    '#Intent;scheme=https;package=com.evhp.app;S.browser_fallback_url=' + encodeURIComponent(DISTRIBUZIONE === 'play' ? byId('play').href : location.href.split('#')[0] + '#' + code) + ';end';
   byId('options').hidden = false;
   byId('copy').onclick = async () => {
     try { await navigator.clipboard.writeText(code); byId('feedback').textContent = T.copied; }
