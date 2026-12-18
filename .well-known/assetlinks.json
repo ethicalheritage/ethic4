@@ -7,7 +7,8 @@
       "namespace": "android_app",
       "package_name": "com.evhp.app",
       "sha256_cert_fingerprints": [
-        "46:CB:B1:8B:24:AD:4E:FC:43:3E:FB:51:F0:15:17:3F:81:AF:CE:80:98:C2:03:76:34:C8:53:74:A6:B8:EE:5B"
+        "46:CB:B1:8B:24:AD:4E:FC:43:3E:FB:51:F0:15:17:3F:81:AF:CE:80:98:C2:03:76:34:C8:53:74:A6:B8:EE:5B",
+        "20:9A:94:79:EB:34:B7:16:2C:82:88:C5:C9:2F:E4:4F:AA:F8:A3:AE:BC:9C:3F:E1:6E:6D:64:54:B5:22:F9:07"
       ]
     }
   }
