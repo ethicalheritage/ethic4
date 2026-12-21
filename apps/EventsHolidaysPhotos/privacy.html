@@ -26,7 +26,7 @@
 </head>
 <body>
 <h1>Privacy Policy</h1>
-<p class="muted">Events &amp; Holidays Photos · Last updated: 19 December 2026</p>
+<p class="muted">Events &amp; Holidays Photos · Last updated: 20 December 2026</p>
 <p class="muted">This policy covers the Android app Events &amp; Holidays Photos, developed by Ethic4. Contact: <a href="mailto:ethicalheritage@gmail.com">ethicalheritage@gmail.com</a>. The section <a href="#google-user-data">Google user data</a> describes how the app handles data from your Google account.</p>
 
 <p>Events &amp; Holidays Photos lets the guests of an event send the photos they take with their phone’s camera to the organizer’s Google Drive. <strong>We do not collect your data.</strong> The app has no servers: it uses only what already belongs to the participants, their phones and their Google Drive. No accounts with us, no database.</p>
@@ -39,7 +39,7 @@
 
 <h2>How photo collection works</h2>
 <p>The organizer creates an event and shares an invitation (a link or a QR code). Guests who accept it take photos with their phone’s usual camera app. During the event, the app delivers to the organizer’s Google Drive a copy of the photos taken with the camera, as described in <a href="#gallery">Reading your gallery</a>. The photos also stay in the guest’s gallery.</p>
-<p>Photos taken before the end of the event can still be sent for up to 24 hours after the end. Then the event closes to new photos.</p>
+<p>When the event ends, it closes to new photos: photos not yet sent by then are no longer sent.</p>
 
 <h2 id="google-user-data">Google user data</h2>
 <p>This section applies to the data of your Google account that the app receives through Google APIs. You sign in once with “Continue with Google”. The app requests these Google OAuth scopes:</p>
@@ -67,7 +67,7 @@
 </ul>
 
 <h2>Invitations</h2>
-<p>An invitation contains the event name, the organizer’s name and Google email address, the identifier of the event folder, the event dates and, if the organizer wrote one, a short description of the event. If the organizer adds a picture to the printable poster, that picture stays on the organizer’s phone and appears only in the poster image the organizer saves and shares. Before joining, a guest sees the event and the organizer and taps “Accept”. The part of an invitation link after the “#” sign is read by your phone and is never sent to our website. The link to install the app from Google Play passes the invitation to Google Play, so that the app can find it when it first starts.</p>
+<p>An invitation contains the event name, the organizer’s name and Google email address, the identifier of the event folder, the event dates and, if the organizer wrote one, a short description of the event. If the organizer adds a picture to the printable poster, that picture stays on the organizer’s phone and appears only in the poster image the organizer saves and shares. Before joining, a guest sees the event and the organizer and taps “Join”. The part of an invitation link after the “#” sign is read by your phone and is never sent to our website. The link to install the app from Google Play passes the invitation to Google Play, so that the app can find it when it first starts.</p>
 
 <h2 id="gallery">Reading your gallery</h2>
 <p>The app asks for access to your photo gallery to deliver to the organizer a copy of the photos you take during the event. While you take part in an event, it looks at the details of the pictures added to your gallery (folder, the app that saved them, the time they were taken) and sends only the photos that:</p>
@@ -80,7 +80,7 @@
 <p>Screenshots, downloads, pictures received in chats, edited copies and older photos are never sent. Without this permission, the photos you take with the camera are not sent. To send a photo, the app keeps a working copy of it in its private storage on the phone.</p>
 
 <h2>Camera</h2>
-<p>The app has no camera of its own for taking photos: you use your phone’s usual camera app. The app uses the camera only to scan the QR codes of invitations.</p>
+<p>The app uses the camera only to scan the QR codes of invitations.</p>
 
 <h2>Location</h2>
 <p>The app does not ask for your location. The copy sent to Google Drive has the GPS location removed from its metadata; the image itself may still show people and places. Your original photo in the gallery is not changed.</p>
@@ -89,11 +89,11 @@
 <p>This feature is off by default. If you turn it on and grant Android’s notification access, the app looks at the notifications you receive in other apps to find invitation links. This happens only on your phone: the app never stores or sends your messages and does nothing until you choose. You can turn it off at any time in the app or in Android settings.</p>
 
 <h2>Permissions the app may ask for</h2>
-<p>The first time the app starts, after you sign in and choose the language, one screen lists the permissions for photos, notifications and the camera, each with what it is for. You can allow each of them there or later; none is needed to continue.</p>
+<p>The first time the app starts, after you sign in and choose the language, one screen lists the permissions for photos, notifications and the camera, each with what it is for. You can allow each of them there or later.</p>
 <ul>
   <li>Photos (access to the gallery): to deliver to the organizer a copy of the photos taken during the event, as described above.</li>
   <li>Camera: only to scan the QR codes of invitations.</li>
-  <li>Notifications: to tell you when your photos cannot be sent, when the event ends and, for organizers, when the invitation is closed or Google Drive is full.</li>
+  <li>Notifications: to tell you how many photos the app has collected, when your photos cannot be sent, when the event ends and when Google Drive is full.</li>
   <li>Notification access (optional, off by default): only for finding invitations, as described above.</li>
   <li>Network and background work: to send and copy photos when a connection is available, also after a restart.</li>
 </ul>
