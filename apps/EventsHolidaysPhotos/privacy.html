@@ -26,7 +26,7 @@
 </head>
 <body>
 <h1>Privacy Policy</h1>
-<p class="muted">Events &amp; Holidays Photos · Last updated: 20 December 2026</p>
+<p class="muted">Events &amp; Holidays Photos · Last updated: 22 December 2026</p>
 <p class="muted">This policy covers the Android app Events &amp; Holidays Photos, developed by Ethic4. Contact: <a href="mailto:ethicalheritage@gmail.com">ethicalheritage@gmail.com</a>. The section <a href="#google-user-data">Google user data</a> describes how the app handles data from your Google account.</p>
 
 <p>Events &amp; Holidays Photos lets the guests of an event send the photos they take with their phone’s camera to the organizer’s Google Drive. <strong>We do not collect your data.</strong> The app has no servers: it uses only what already belongs to the participants, their phones and their Google Drive. No accounts with us, no database.</p>
@@ -45,7 +45,7 @@
 <p>This section applies to the data of your Google account that the app receives through Google APIs. You sign in once with “Continue with Google”. The app requests these Google OAuth scopes:</p>
 <ul>
   <li><strong>Guests:</strong> <code>https://www.googleapis.com/auth/drive.file</code>, which lets the app work only with the files and folders it creates or opens.</li>
-  <li><strong>Organizers:</strong> full access to Google Drive, <code>https://www.googleapis.com/auth/drive</code>, requested only when you create your first event or recover the events you organize. The app needs it for one purpose: to collect in your Drive the photos that guests send to your event, whose files are owned by the guests. The app does not read, change or delete anything else in your Drive.</li>
+  <li><strong>Organizers:</strong> full access to Google Drive, <code>https://www.googleapis.com/auth/drive</code>, requested only when you create your first event. The app needs it for one purpose: to collect in your Drive the photos that guests send to your event, whose files are owned by the guests. The app does not read, change or delete anything else in your Drive.</li>
 </ul>
 <h3>Data accessed</h3>
 <p>The account identifier and the email address of the Google account you choose, the storage quota of your Google Drive, and the folders and photos of your events. The app does not access your emails, your contacts or any other data of your Google account.</p>
@@ -89,17 +89,18 @@
 <p>This feature is off by default. If you turn it on and grant Android’s notification access, the app looks at the notifications you receive in other apps to find invitation links. This happens only on your phone: the app never stores or sends your messages and does nothing until you choose. You can turn it off at any time in the app or in Android settings.</p>
 
 <h2>Permissions the app may ask for</h2>
-<p>The first time the app starts, after you sign in and choose the language, one screen lists the permissions for photos, notifications and the camera, each with what it is for. You can allow each of them there or later.</p>
+<p>The first time the app starts, after you sign in and choose the language, one screen lists the permissions for photos, notifications, the camera and the battery, each with what it is for. All of them are required: the app continues only after you allow them.</p>
 <ul>
   <li>Photos (access to the gallery): to deliver to the organizer a copy of the photos taken during the event, as described above.</li>
   <li>Camera: only to scan the QR codes of invitations.</li>
   <li>Notifications: to tell you how many photos the app has collected, when your photos cannot be sent, when the event ends and when Google Drive is full.</li>
   <li>Notification access (optional, off by default): only for finding invitations, as described above.</li>
   <li>Network and background work: to send and copy photos when a connection is available, also after a restart.</li>
+  <li>Battery (exclusion from battery optimization): so that photos are sent even with the phone in a pocket or bag; without it, Android holds them back.</li>
 </ul>
 
 <h2>Data on your phone and in Google Drive</h2>
-<p>On your phone the app keeps the events you take part in, the queue of photos to send and your settings. In Google Drive it saves the photos of your events, and a small summary file of each event (a manifest), used to recover your events on another phone.</p>
+<p>On your phone the app keeps the events you take part in, the queue of photos to send and your settings. In Google Drive it saves the photos of your events, and a small summary file of each event (a manifest), which describes the event.</p>
 
 <h2 id="retention">Retention and deletion</h2>
 <p>Photos stay in Google Drive until they are deleted from it. Event data on the phone stays until you clear the app’s storage (Android Settings › Apps › Storage › Clear storage) or uninstall the app. You can:</p>
